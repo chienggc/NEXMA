@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mobileflow.adapter"
+    namespace = "com.nexma.adapter"
     compileSdk = 34
 
     defaultConfig {

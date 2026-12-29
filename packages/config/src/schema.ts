@@ -3,7 +3,7 @@ import type {
   TimeoutConfig,
   ExecutionConfig,
   DevicePlatformConfig,
-} from "@mobileflow/core";
+} from "@nexma/core";
 
 export interface FullConfig {
   project: string;
@@ -18,7 +18,7 @@ export interface FullConfig {
 }
 
 export const DEFAULT_CONFIG: FullConfig = {
-  project: "MobileFlow Project",
+  project: "NEXMA Project",
   platforms: [],
   timeout: {
     default: 10000,

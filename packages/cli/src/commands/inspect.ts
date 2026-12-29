@@ -7,7 +7,7 @@ export function inspectCommand(): Command {
     .option("--device <device>", "Target device ID")
     .action(
       async (options: { platform?: string; device?: string }) => {
-        console.log("\n🔎 MobileFlow Inspector\n");
+        console.log("\n🔎 NEXMA Inspector\n");
         console.log(`  Platform: ${options.platform ?? "auto"}`);
         console.log(`  Device: ${options.device ?? "auto"}`);
         console.log("\n  (inspector not yet implemented)\n");

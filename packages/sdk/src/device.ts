@@ -1,90 +1,90 @@
-import type {
-  Platform,
-  DeviceInfo,
-  LocatorOptions,
-  ScreenDef,
-  GestureDirection,
-} from "./types.js";
+import type { Platform, LocatorOptions, ScreenDef, ElementRef } from "./types.js";
+import type { EngineConnection } from "./connection.js";
 import { Locator } from "./locator.js";
 import { Screen } from "./screen.js";
 
 export class Device {
-  private readonly sessionId: string;
+  private readonly connection: EngineConnection;
+  private readonly deviceId: string;
   private readonly platform: Platform;
   private readonly screens = new Map<string, Screen>();
 
-  constructor(sessionId: string, platform: Platform) {
-    this.sessionId = sessionId;
+  constructor(connection: EngineConnection, deviceId: string, platform: Platform) {
+    this.connection = connection;
+    this.deviceId = deviceId;
     this.platform = platform;
   }
 
   async launch(appId?: string): Promise<void> {
-    void appId;
-    // Stub: sends launch command to Rust engine
-    throw new Error("Not connected to MobileFlow engine");
+    if (appId) {
+      await this.connection.send("launchApp", { appId });
+    }
   }
 
   async terminate(appId?: string): Promise<void> {
-    void appId;
-    // Stub: sends terminate command to Rust engine
-    throw new Error("Not connected to MobileFlow engine");
-  }
-
-  async info(): Promise<DeviceInfo> {
-    // Stub: queries device info from Rust engine
-    throw new Error("Not connected to MobileFlow engine");
+    if (appId) {
+      await this.connection.send("terminateApp", { appId });
+    }
   }
 
   async screenshot(): Promise<Buffer> {
-    // Stub: captures full device screenshot
-    throw new Error("Not connected to MobileFlow engine");
+    const result = (await this.connection.send("screenshot", {})) as {
+      data: string;
+      format: string;
+      size: number;
+    };
+    return Buffer.from(result.data, "base64");
   }
 
-  async swipe(direction: GestureDirection): Promise<void> {
-    void direction;
-    throw new Error("Not connected to MobileFlow engine");
-  }
-
-  async back(): Promise<void> {
-    throw new Error("Not connected to MobileFlow engine");
+  async swipe(
+    startX: number,
+    startY: number,
+    endX: number,
+    endY: number,
+    durationMs = 300,
+  ): Promise<void> {
+    await this.connection.send("swipe", {
+      startX,
+      startY,
+      endX,
+      endY,
+      durationMs,
+    });
   }
 
   getByTestId(testId: string): Locator {
-    return new Locator(this.sessionId, {
-      strategy: "testId" as const,
+    return new Locator(this.connection, {
+      strategy: "testId",
       value: testId,
     });
   }
 
   getByRole(role: string, options?: LocatorOptions): Locator {
-    return new Locator(this.sessionId, {
-      strategy: "role" as const,
+    return new Locator(this.connection, {
+      strategy: "role",
       value: role,
-      options: options ? { exact: options.exact } : undefined,
+      name: options?.name,
     });
   }
 
-  getByText(text: string, options?: LocatorOptions): Locator {
-    return new Locator(this.sessionId, {
-      strategy: "text" as const,
+  getByText(text: string): Locator {
+    return new Locator(this.connection, {
+      strategy: "text",
       value: text,
-      options: options ? { exact: options.exact } : undefined,
     });
   }
 
-  getByLabel(label: string, options?: LocatorOptions): Locator {
-    return new Locator(this.sessionId, {
-      strategy: "label" as const,
+  getByLabel(label: string): Locator {
+    return new Locator(this.connection, {
+      strategy: "label",
       value: label,
-      options: options ? { exact: options.exact } : undefined,
     });
   }
 
-  getByPlaceholder(placeholder: string, options?: LocatorOptions): Locator {
-    return new Locator(this.sessionId, {
-      strategy: "placeholder" as const,
+  getByPlaceholder(placeholder: string): Locator {
+    return new Locator(this.connection, {
+      strategy: "placeholder",
       value: placeholder,
-      options: options ? { exact: options.exact } : undefined,
     });
   }
 
@@ -97,16 +97,12 @@ export class Device {
   }
 
   defineScreen(name: string, elements: ScreenDef): Screen {
-    const s = new Screen(this.sessionId, name, elements);
+    const s = new Screen(this.connection, name, elements);
     this.screens.set(name, s);
     return s;
   }
 
   getPlatform(): Platform {
     return this.platform;
-  }
-
-  getSessionId(): string {
-    return this.sessionId;
   }
 }

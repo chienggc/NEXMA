@@ -1,15 +1,15 @@
 [workspace]
 members = [
-    "crates/mobileflow-core",
-    "crates/mobileflow-engine",
-    "crates/mobileflow-locator",
-    "crates/mobileflow-device",
-    "crates/mobileflow-protocol",
-    "crates/mobileflow-android",
-    "crates/mobileflow-ios",
-    "crates/mobileflow-reporter",
-    "crates/mobileflow-inspector",
-    "crates/mobileflow-cli",
+    "crates/nexma-core",
+    "crates/nexma-engine",
+    "crates/nexma-locator",
+    "crates/nexma-device",
+    "crates/nexma-protocol",
+    "crates/nexma-android",
+    "crates/nexma-ios",
+    "crates/nexma-reporter",
+    "crates/nexma-inspector",
+    "crates/nexma-cli",
 ]
 resolver = "2"
 

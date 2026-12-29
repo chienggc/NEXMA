@@ -16,7 +16,7 @@ Build a Kotlin native adapter using UIAutomator 2 that communicates with the Rus
 - Locator resolution (accessibility ID, text, role, content description)
 - Actions: tap, fill, swipe, long-press, screenshot
 - Persistent adapter session (no re-launch per command)
-- Rust `mobileflow-android` crate for ADB orchestration
+- Rust `nexma-android` crate for ADB orchestration
 
 ## Deliverables
 
@@ -27,7 +27,7 @@ adapters/android/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── src/
-│   └── androidTest/kotlin/com/mobileflow/adapter/
+│   └── androidTest/kotlin/com/nexma/adapter/
 │       ├── AdapterServer.kt       # Listens on local socket, routes commands
 │       ├── CommandHandler.kt      # Dispatches protocol commands
 │       ├── ElementFinder.kt       # UIAutomator element lookup
@@ -48,10 +48,10 @@ adapters/android/
 4. Rust connects and sends JSON commands
 5. Session persists until explicitly closed or test run ends
 
-### 2. Rust `mobileflow-android` Crate
+### 2. Rust `nexma-android` Crate
 
 ```
-crates/mobileflow-android/
+crates/nexma-android/
 ├── src/
 │   ├── adb.rs           # ADB command wrapper (devices, forward, shell, push)
 │   ├── discovery.rs     # Discover connected devices/emulators
@@ -91,9 +91,9 @@ Cross-platform: ADB works identically on macOS, Windows, Linux. Use `adb.exe` on
 
 ### 4. Element Model Mapping
 
-Map Android accessibility properties to MobileFlow's common element model:
+Map Android accessibility properties to NEXMA's common element model:
 
-| Android Property | MobileFlow Property |
+| Android Property | NEXMA Property |
 |-----------------|-------------------|
 | `resourceId` | `testId` |
 | `contentDescription` | `accessibilityLabel` |
@@ -153,7 +153,7 @@ Android Device / Emulator
 
 The adapter is an `androidTest` instrumentation APK. Build strategy:
 1. Pre-build the adapter APK in CI and embed it in the Rust binary (or ship alongside)
-2. On first use, `mobileflow` pushes/installs the adapter APK to the device
+2. On first use, `nexma` pushes/installs the adapter APK to the device
 3. Version-check: if device has an older adapter, reinstall
 
 ### Error Handling
@@ -164,7 +164,7 @@ The adapter is an `androidTest` instrumentation APK. Build strategy:
 - Element not found → return hierarchy snapshot for debugging
 - Action timeout → capture screenshot + hierarchy at timeout point
 
-### `mobileflow doctor` Checks (Android)
+### `nexma doctor` Checks (Android)
 
 - [ ] ADB binary found
 - [ ] `ANDROID_HOME` / `ANDROID_SDK_ROOT` set
@@ -174,8 +174,8 @@ The adapter is an `androidTest` instrumentation APK. Build strategy:
 
 ## Exit Criteria
 
-- [ ] `mobileflow devices` lists connected Android devices/emulators
-- [ ] `mobileflow doctor` validates Android environment
+- [ ] `nexma devices` lists connected Android devices/emulators
+- [ ] `nexma doctor` validates Android environment
 - [ ] Adapter APK builds and installs successfully
 - [ ] Persistent session established over ADB-forwarded socket
 - [ ] `findElement` resolves accessibility ID, text, and role locators
@@ -196,15 +196,15 @@ The adapter is an `androidTest` instrumentation APK. Build strategy:
 - [ ] Implement `ElementFinder.kt` (UIAutomator locators)
 - [ ] Implement `ActionExecutor.kt` (tap, fill, swipe, screenshot)
 - [ ] Implement `HierarchyBuilder.kt` (XML → JSON element tree)
-- [ ] Create `mobileflow-android` Rust crate
+- [ ] Create `nexma-android` Rust crate
 - [ ] Implement ADB detection and device listing
 - [ ] Implement adapter APK installation
 - [ ] Implement adapter process launch via instrumentation
 - [ ] Implement ADB port forwarding
 - [ ] Implement TCP client to adapter
 - [ ] Implement `AndroidAdapter` (DeviceAdapter trait)
-- [ ] Wire into `mobileflow devices` CLI command
-- [ ] Wire into `mobileflow doctor` CLI command
+- [ ] Wire into `nexma devices` CLI command
+- [ ] Wire into `nexma doctor` CLI command
 - [ ] Write integration test: login journey on emulator
 - [ ] Build sample Android app for testing
 - [ ] Document Android setup requirements

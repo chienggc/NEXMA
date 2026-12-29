@@ -1,4 +1,4 @@
-# MobileFlow — Technical Architecture & Implementation Blueprint
+# NEXMA — Technical Architecture & Implementation Blueprint
 
 > Architecture proposal — Android + iOS — Rust + TypeScript
 
@@ -9,7 +9,7 @@ The project should have its own execution engine, locator system, test API, devi
 **The guiding principle:**
 Mobile automation should feel as simple as Playwright, execute as efficiently as possible through native mobile automation interfaces, and require significantly less configuration than traditional Appium projects.
 
-I'll use **MobileFlow** as the working project name. We can rename it later.
+I'll use **NEXMA** as the working project name. We can rename it later.
 
 ---
 
@@ -51,7 +51,7 @@ test("Customer login", async ({ device }) => {
 | Observable | Screenshots, logs, traces and reports |
 | Extensible | Plugin-based platform adapters |
 
-One important product decision: we should not promise zero installation requirements. Android still needs its platform tooling, while iOS requires macOS and Xcode. Instead, MobileFlow should automatically detect, validate and configure as much as possible.
+One important product decision: we should not promise zero installation requirements. Android still needs its platform tooling, while iOS requires macOS and Xcode. Instead, NEXMA should automatically detect, validate and configure as much as possible.
 
 ---
 
@@ -125,7 +125,7 @@ Both should be first-class APIs.
 
 ### 2.2 Layer 2 – Rust Automation Engine
 
-This is the heart of MobileFlow.
+This is the heart of NEXMA.
 
 **Recommended Rust crates:**
 
@@ -303,7 +303,7 @@ We should design for both platforms from day one, but not make physical iOS devi
 
 This deserves its own Rust module.
 
-I don't want MobileFlow to become another framework where developers spend 60% of their time maintaining XPath.
+I don't want NEXMA to become another framework where developers spend 60% of their time maintaining XPath.
 
 ### 4.1 Locator Resolution Priority
 
@@ -419,7 +419,7 @@ This is another area where I would borrow heavily from Playwright.
 
 Playwright checks whether an element is uniquely resolved, visible, stable, enabled and able to receive events before interacting with it.
 
-MobileFlow should introduce its own equivalent.
+NEXMA should introduce its own equivalent.
 
 ### Example
 
@@ -477,20 +477,20 @@ I recommend using **Vitest** initially instead of immediately building our own c
 **Our package structure could look like this:**
 
 ```
-@mobileflow/core
-@mobileflow/android
-@mobileflow/ios
-@mobileflow/test
-@mobileflow/cli
-@mobileflow/inspector
+@nexma/core
+@nexma/android
+@nexma/ios
+@nexma/test
+@nexma/cli
+@nexma/inspector
 ```
 
-The `@mobileflow/test` package wraps Vitest and provides device fixtures and lifecycle management.
+The `@nexma/test` package wraps Vitest and provides device fixtures and lifecycle management.
 
 ### Example Test
 
 ```typescript
-import { test, expect } from "@mobileflow/test";
+import { test, expect } from "@nexma/test";
 
 test("Login successfully", async ({ device }) => {
 
@@ -563,7 +563,7 @@ I consider the inspector a first-class product feature, not something we should 
 **The intended experience:**
 
 ```bash
-mobileflow inspect
+nexma inspect
 ```
 
 **The inspector should display:**
@@ -574,7 +574,7 @@ mobileflow inspect
 | Screenshot | Live device screenshot |
 | Element tree | Current UI hierarchy |
 | Properties | Text, label, ID, role, bounds |
-| Selector | Generated MobileFlow locator |
+| Selector | Generated NEXMA locator |
 | Actions | Tap, fill, swipe and scroll |
 
 When the user selects an element, we generate:
@@ -602,7 +602,7 @@ If neither is reliable, the inspector should explain why and offer alternatives.
 I recommend a Rust workspace combined with a TypeScript monorepo.
 
 ```
-mobileflow/
+nexma/
 │
 ├── Cargo.toml
 ├── package.json
@@ -611,7 +611,7 @@ mobileflow/
 ├── LICENSE
 │
 ├── crates/
-│   ├── mobileflow-core/
+│   ├── nexma-core/
 │   │   └── src/
 │   │       ├── device.rs
 │   │       ├── element.rs
@@ -620,7 +620,7 @@ mobileflow/
 │   │       ├── command.rs
 │   │       └── error.rs
 │   │
-│   ├── mobileflow-engine/
+│   ├── nexma-engine/
 │   │   └── src/
 │   │       ├── executor.rs
 │   │       ├── session.rs
@@ -628,14 +628,14 @@ mobileflow/
 │   │       ├── wait.rs
 │   │       └── retry.rs
 │   │
-│   ├── mobileflow-locator/
-│   ├── mobileflow-device/
-│   ├── mobileflow-android/
-│   ├── mobileflow-ios/
-│   ├── mobileflow-protocol/
-│   ├── mobileflow-inspector/
-│   ├── mobileflow-reporter/
-│   └── mobileflow-cli/
+│   ├── nexma-locator/
+│   ├── nexma-device/
+│   ├── nexma-android/
+│   ├── nexma-ios/
+│   ├── nexma-protocol/
+│   ├── nexma-inspector/
+│   ├── nexma-reporter/
+│   └── nexma-cli/
 │
 ├── adapters/
 │   ├── android/
@@ -753,19 +753,19 @@ Our framework should be much easier to bootstrap than a conventional Appium inst
 
 ```bash
 # Install
-npm install -g @mobileflow/cli
+npm install -g @nexma/cli
 
 # Create project
-mobileflow init my-tests
+nexma init my-tests
 
 # Check environment
-mobileflow doctor
+nexma doctor
 
 # Find connected devices
-mobileflow devices
+nexma devices
 
 # Run tests
-mobileflow test
+nexma test
 ```
 
 **The CLI should automatically detect:**
@@ -786,14 +786,14 @@ mobileflow test
 
 ### Example Configuration
 
-`mobileflow.config.ts`
+`nexma.config.ts`
 
 ```typescript
-import { defineConfig } from "@mobileflow/test";
+import { defineConfig } from "@nexma/test";
 
 export default defineConfig({
 
-    project: "MobileFlow Demo",
+    project: "NEXMA Demo",
 
     platforms: ["android", "ios"],
 
@@ -823,7 +823,7 @@ export default defineConfig({
 });
 ```
 
-I would also include a `mobileflow doctor --fix` command eventually.
+I would also include a `nexma doctor --fix` command eventually.
 
 It should explain exactly what is missing and offer safe, explicit fixes rather than silently modifying the user's environment.
 
@@ -838,7 +838,7 @@ Our first release should prove three things:
 2. The same TypeScript test can execute on Android and iOS.
 3. The engine is measurably more efficient than our chosen baselines.
 
-### MobileFlow MVP 0.1 — Core Scope
+### NEXMA MVP 0.1 — Core Scope
 
 - [ ] Rust CLI — Project creation, device discovery and environment checks
 - [ ] Rust engine — Sessions, commands, lifecycle and error handling
@@ -960,7 +960,7 @@ We must establish a baseline before making performance claims.
 |---|---|
 | Appium | Traditional baseline |
 | Maestro | Lightweight baseline |
-| MobileFlow | Our implementation |
+| NEXMA | Our implementation |
 
 Use identical devices, app builds, test data and test journeys.
 
@@ -1088,21 +1088,21 @@ For Android, also investigate whether the modern UIAutomator API is sufficiently
 
 I see three potential product layers:
 
-### MobileFlow Core (Open Source)
+### NEXMA Core (Open Source)
 - Rust engine.
 - Native adapters.
 - TypeScript SDK.
 - CLI.
 - Test execution.
 
-### MobileFlow Studio (Future)
+### NEXMA Studio (Future)
 - Visual inspector.
 - Test recorder.
 - Selector generator.
 - Test debugging.
 - Execution dashboard.
 
-### MobileFlow Cloud (Future Commercial)
+### NEXMA Cloud (Future Commercial)
 - Hosted Android and iOS devices.
 - Parallel test execution.
 - Device allocation.
@@ -1139,4 +1139,4 @@ This creates a potential path from an open-source developer tool to a commercial
 >
 > The first deliverable should be a working Android and iOS login automation demonstration, using exactly the same TypeScript test.
 >
-> That will be our architectural proof that MobileFlow is genuinely cross-platform rather than simply two unrelated automation implementations hidden behind one API.
+> That will be our architectural proof that NEXMA is genuinely cross-platform rather than simply two unrelated automation implementations hidden behind one API.

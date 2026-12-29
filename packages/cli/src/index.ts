@@ -10,8 +10,8 @@ import { inspectCommand } from "./commands/inspect.js";
 const program = new Command();
 
 program
-  .name("mobileflow")
-  .description("MobileFlow — next-generation mobile automation framework")
+  .name("nexma")
+  .description("NEXMA — next-generation mobile automation framework")
   .version("0.1.0");
 
 program.addCommand(initCommand());

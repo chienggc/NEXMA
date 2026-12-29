@@ -1,12 +1,12 @@
-import type { MobileFlowConfig } from "@mobileflow/core";
-import { defineConfig } from "@mobileflow/core";
+import type { NEXMAConfig } from "@nexma/core";
+import { defineConfig } from "@nexma/core";
 import { DEFAULT_CONFIG, type FullConfig } from "./schema.js";
 
 export { defineConfig };
 export { DEFAULT_CONFIG, type FullConfig } from "./schema.js";
 
 export function resolveConfig(
-  userConfig: MobileFlowConfig,
+  userConfig: NEXMAConfig,
 ): FullConfig {
   return {
     project: userConfig.project ?? DEFAULT_CONFIG.project,

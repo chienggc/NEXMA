@@ -5,12 +5,11 @@ export enum Platform {
 
 export enum LocatorStrategy {
   TestId = "testId",
-  AccessibilityId = "accessibilityId",
+  AccessibilityLabel = "accessibilityLabel",
   Role = "role",
   Text = "text",
   Label = "label",
   Placeholder = "placeholder",
-  NativeSelector = "nativeSelector",
   XPath = "xpath",
 }
 
@@ -52,6 +51,12 @@ export interface DeviceInfo {
 export interface ElementRef {
   elementId: string;
   sessionId: string;
+  bounds?: { x: number; y: number; width: number; height: number };
+  text?: string;
+  label?: string;
+  role?: string;
+  enabled: boolean;
+  visible: boolean;
 }
 
 export interface ElementInfo {
@@ -63,22 +68,6 @@ export interface ElementInfo {
   visible: boolean;
   enabled: boolean;
   bounds: { x: number; y: number; width: number; height: number };
-}
-
-export interface CommandRequest {
-  protocolVersion: string;
-  sessionId: string;
-  requestId: string;
-  command: string;
-  payload: Record<string, unknown>;
-}
-
-export interface CommandResponse {
-  protocolVersion: string;
-  requestId: string;
-  success: boolean;
-  data?: Record<string, unknown>;
-  error?: { code: string; message: string };
 }
 
 export interface TimeoutConfig {
@@ -101,7 +90,7 @@ export interface DevicePlatformConfig {
   device?: string;
 }
 
-export interface MobileFlowConfig {
+export interface NEXMAConfig {
   project?: string;
   platforms: Platform[];
   timeout?: number;
@@ -111,4 +100,21 @@ export interface MobileFlowConfig {
     android?: DevicePlatformConfig;
     ios?: DevicePlatformConfig;
   };
+  enginePath?: string;
+}
+
+export interface ProtocolRequest {
+  protocolVersion: string;
+  sessionId: string;
+  requestId: string;
+  command: string;
+  payload: Record<string, unknown>;
+}
+
+export interface ProtocolResponse {
+  protocolVersion: string;
+  requestId: string;
+  success: boolean;
+  data?: unknown;
+  error?: { code: string; message: string };
 }

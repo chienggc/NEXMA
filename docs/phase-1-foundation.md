@@ -12,7 +12,7 @@ Establish the project skeleton: Rust workspace, TypeScript monorepo, JSON protoc
 - Rust workspace with crate structure
 - pnpm monorepo with package structure
 - JSON protocol specification (v1)
-- CLI skeleton (`mobileflow` binary)
+- CLI skeleton (`nexma` binary)
 - Device adapter trait definition
 - Mock adapter for protocol testing
 - GitHub Actions CI (3-OS matrix)
@@ -25,11 +25,11 @@ Establish the project skeleton: Rust workspace, TypeScript monorepo, JSON protoc
 ```
 Cargo.toml (workspace)
 crates/
-  mobileflow-core/        # Shared types: Element, Locator, DeviceInfo, Error
-  mobileflow-engine/      # Executor stub, Session struct
-  mobileflow-protocol/    # Protocol types, JSON serialization
-  mobileflow-device/      # DeviceAdapter trait, MockAdapter
-  mobileflow-cli/         # Binary entry point
+  nexma-core/        # Shared types: Element, Locator, DeviceInfo, Error
+  nexma-engine/      # Executor stub, Session struct
+  nexma-protocol/    # Protocol types, JSON serialization
+  nexma-device/      # DeviceAdapter trait, MockAdapter
+  nexma-cli/         # Binary entry point
 ```
 
 **Key dependencies (initial):**
@@ -105,13 +105,13 @@ pub trait DeviceAdapter: Send + Sync {
 ### 4. CLI Skeleton
 
 ```
-mobileflow init [name]       # Scaffold a new test project
-mobileflow doctor            # Check environment (ADB, Xcode, Node, etc.)
-mobileflow devices           # List connected/available devices
-mobileflow test [filter]     # Run tests
-mobileflow inspect           # Launch interactive inspector
-mobileflow --version
-mobileflow --help
+nexma init [name]       # Scaffold a new test project
+nexma doctor            # Check environment (ADB, Xcode, Node, etc.)
+nexma devices           # List connected/available devices
+nexma test [filter]     # Run tests
+nexma inspect           # Launch interactive inspector
+nexma --version
+nexma --help
 ```
 
 Phase 1 implements the argument parsing and stub handlers. Real implementations come in later phases.
@@ -132,9 +132,9 @@ Purpose: validate the engine ↔ adapter protocol without real devices.
 package.json (pnpm workspace root)
 pnpm-workspace.yaml
 packages/
-  core/           # @mobileflow/core — empty package, TypeScript config
-  test/           # @mobileflow/test — empty package
-  config/         # @mobileflow/config — empty package
+  core/           # @nexma/core — empty package, TypeScript config
+  test/           # @nexma/test — empty package
+  config/         # @nexma/config — empty package
 tsconfig.base.json
 ```
 
@@ -153,7 +153,7 @@ Phase 1 only sets up the structure, `tsconfig`, and `package.json` files. SDK im
 ### Cross-Platform Considerations
 
 - Use `std::path::PathBuf` everywhere, never hardcode `/` separators
-- Use `dirs` crate for config directories (`~/.mobileflow/` on Unix, `%APPDATA%\mobileflow\` on Windows)
+- Use `dirs` crate for config directories (`~/.nexma/` on Unix, `%APPDATA%\nexma\` on Windows)
 - Use `tokio::process::Command` for spawning subprocesses
 - Conditional compilation for platform-specific code: `#[cfg(target_os = "macos")]`
 - iOS crate compiles on all platforms but all functions return `Error::PlatformNotSupported` on non-macOS
@@ -162,23 +162,23 @@ Phase 1 only sets up the structure, `tsconfig`, and `package.json` files. SDK im
 ### Crate Dependency Graph
 
 ```
-mobileflow-cli
-  ├── mobileflow-engine
-  │     ├── mobileflow-core
-  │     ├── mobileflow-protocol
-  │     └── mobileflow-device
-  │           └── mobileflow-core
-  └── mobileflow-protocol
-        └── mobileflow-core
+nexma-cli
+  ├── nexma-engine
+  │     ├── nexma-core
+  │     ├── nexma-protocol
+  │     └── nexma-device
+  │           └── nexma-core
+  └── nexma-protocol
+        └── nexma-core
 ```
 
 ## Exit Criteria
 
 - [ ] `cargo build` succeeds on macOS, Windows, Linux
 - [ ] `cargo test` passes on all 3 OSes
-- [ ] `mobileflow --version` prints version
-- [ ] `mobileflow doctor` runs (reports stubs)
-- [ ] `mobileflow devices` runs (reports "no adapters configured")
+- [ ] `nexma --version` prints version
+- [ ] `nexma doctor` runs (reports stubs)
+- [ ] `nexma devices` runs (reports "no adapters configured")
 - [ ] Mock adapter round-trip: engine sends command → mock responds → engine returns result
 - [ ] Protocol types serialize/deserialize correctly
 - [ ] CI green on all 3 OSes
@@ -189,18 +189,18 @@ mobileflow-cli
 
 - [ ] Initialize git repo
 - [ ] Create `Cargo.toml` workspace
-- [ ] Create `mobileflow-core` crate (types, errors)
-- [ ] Create `mobileflow-protocol` crate (request/response, serde)
-- [ ] Create `mobileflow-device` crate (trait, MockAdapter)
-- [ ] Create `mobileflow-engine` crate (session, executor stub)
-- [ ] Create `mobileflow-cli` crate (Clap commands)
+- [ ] Create `nexma-core` crate (types, errors)
+- [ ] Create `nexma-protocol` crate (request/response, serde)
+- [ ] Create `nexma-device` crate (trait, MockAdapter)
+- [ ] Create `nexma-engine` crate (session, executor stub)
+- [ ] Create `nexma-cli` crate (Clap commands)
 - [ ] Write protocol v1 spec doc
 - [ ] Write mock adapter unit tests
 - [ ] Write engine ↔ mock adapter integration test
 - [ ] Create pnpm workspace skeleton
-- [ ] Create `@mobileflow/core` empty package
-- [ ] Create `@mobileflow/test` empty package
-- [ ] Create `@mobileflow/config` empty package
+- [ ] Create `@nexma/core` empty package
+- [ ] Create `@nexma/test` empty package
+- [ ] Create `@nexma/config` empty package
 - [ ] Set up GitHub Actions CI workflow
 - [ ] Verify builds on macOS, Windows, Linux
 - [ ] Write README with project overview

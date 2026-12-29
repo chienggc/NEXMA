@@ -1,5 +1,5 @@
-import type { MobileFlowConfig } from "./types.js";
+import type { NEXMAConfig } from "./types.js";
 
-export function defineConfig(config: MobileFlowConfig): MobileFlowConfig {
+export function defineConfig(config: NEXMAConfig): NEXMAConfig {
   return config;
 }

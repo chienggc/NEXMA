@@ -1,19 +1,19 @@
-# MobileFlow
+# NEXMA
 
 **Cross-platform mobile automation. Playwright-inspired API, Rust engine, native adapters.**
 
-[![CI](https://github.com/chienggc/mobileflow/actions/workflows/ci.yml/badge.svg)](https://github.com/chienggc/mobileflow/actions/workflows/ci.yml)
+[![CI](https://github.com/chienggc/NEXMA/actions/workflows/ci.yml/badge.svg)](https://github.com/chienggc/NEXMA/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platforms: macOS | Windows | Linux](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#platform-support)
 
 ---
 
-## What is MobileFlow?
+## What is NEXMA?
 
-MobileFlow is a new-generation mobile automation framework. Write one TypeScript test, run it on Android and iOS — no Appium server, no XPath, no arbitrary sleeps.
+NEXMA is a new-generation mobile automation framework. Write one TypeScript test, run it on Android and iOS — no Appium server, no XPath, no arbitrary sleeps.
 
 ```typescript
-import { test, expect } from "@mobileflow/test";
+import { test, expect } from "@nexma/test";
 
 test("Customer login", async ({ device }) => {
   const login = device.screen("Login");
@@ -78,22 +78,22 @@ Layer 5 — Observability
 
 ```bash
 # Install the CLI
-npm install -g @mobileflow/cli
+npm install -g @nexma/cli
 
 # Create a new test project
-mobileflow init my-tests
+nexma init my-tests
 cd my-tests
 
 # Check your environment
-mobileflow doctor
+nexma doctor
 
 # Run tests
-mobileflow test
+nexma test
 ```
 
 ## Project Status
 
-MobileFlow is in **early development**. The architecture is defined, core types are implemented, and the project scaffold is in place. See [docs/plan-overview.md](docs/plan-overview.md) for the roadmap.
+NEXMA is in **early development**. The architecture is defined, core types are implemented, and the project scaffold is in place. See [docs/plan-overview.md](docs/plan-overview.md) for the roadmap.
 
 | Phase | Status |
 | ----- | ------ |
@@ -106,33 +106,33 @@ MobileFlow is in **early development**. The architecture is defined, core types 
 ## Repository Structure
 
 ```
-mobileflow/
+nexma/
 ├── crates/                 # Rust workspace
-│   ├── mobileflow-core/    #   Shared types, element model, errors
-│   ├── mobileflow-engine/  #   Executor, sessions, waits
-│   ├── mobileflow-locator/ #   Locator resolution pipeline
-│   ├── mobileflow-device/  #   Device adapter trait
-│   ├── mobileflow-protocol/#   JSON protocol types
-│   ├── mobileflow-android/ #   Android Rust-side code
-│   ├── mobileflow-ios/     #   iOS Rust-side code
-│   ├── mobileflow-reporter/#   HTML report generation
-│   ├── mobileflow-inspector/#  Inspector backend
-│   └── mobileflow-cli/     #   CLI binary
+│   ├── nexma-core/    #   Shared types, element model, errors
+│   ├── nexma-engine/  #   Executor, sessions, waits
+│   ├── nexma-locator/ #   Locator resolution pipeline
+│   ├── nexma-device/  #   Device adapter trait
+│   ├── nexma-protocol/#   JSON protocol types
+│   ├── nexma-android/ #   Android Rust-side code
+│   ├── nexma-ios/     #   iOS Rust-side code
+│   ├── nexma-reporter/#   HTML report generation
+│   ├── nexma-inspector/#  Inspector backend
+│   └── nexma-cli/     #   CLI binary
 ├── adapters/               # Native platform adapters
 │   ├── android/            #   Kotlin + UIAutomator
 │   └── ios/                #   Swift + XCUITest
 ├── packages/               # TypeScript monorepo
-│   ├── sdk/                #   @mobileflow/core
-│   ├── test/               #   @mobileflow/test (Vitest)
-│   ├── config/             #   @mobileflow/config
-│   └── cli/                #   @mobileflow/cli (Node)
+│   ├── sdk/                #   @nexma/core
+│   ├── test/               #   @nexma/test (Vitest)
+│   ├── config/             #   @nexma/config
+│   └── cli/                #   @nexma/cli (Node)
 ├── docs/                   # Architecture and phase plans
 └── examples/               # Sample test projects
 ```
 
 ## Contributing
 
-MobileFlow is not yet accepting external contributions. Watch this space — contribution guidelines will be published as the project matures.
+NEXMA is not yet accepting external contributions. Watch this space — contribution guidelines will be published as the project matures.
 
 ## License
 

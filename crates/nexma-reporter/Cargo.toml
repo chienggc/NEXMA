@@ -1,0 +1,11 @@
+[package]
+name = "nexma-reporter"
+version = "0.1.0"
+edition = "2021"
+description = "Test report generation for NEXMA"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+nexma-core = { path = "../nexma-core" }

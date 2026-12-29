@@ -16,7 +16,7 @@ Build a Swift native adapter using XCTest/XCUITest that communicates with the Ru
 - Same locator strategies as Android adapter
 - Actions: tap, fill, swipe, screenshot
 - Persistent XCTest runner session
-- Rust `mobileflow-ios` crate for simulator/device orchestration
+- Rust `nexma-ios` crate for simulator/device orchestration
 - Conditional compilation: compiles on all OSes, runs only on macOS
 
 ## Deliverables
@@ -27,7 +27,7 @@ Build a Swift native adapter using XCTest/XCUITest that communicates with the Ru
 adapters/ios/
 ├── Package.swift
 ├── Sources/
-│   └── MobileFlowAdapter/
+│   └── NEXMAAdapter/
 │       ├── AdapterServer.swift      # TCP listener inside XCTest runner
 │       ├── CommandHandler.swift     # Protocol command dispatch
 │       ├── ElementFinder.swift      # XCUIElement queries
@@ -35,7 +35,7 @@ adapters/ios/
 │       ├── HierarchyBuilder.swift   # XCUIElement tree → JSON
 │       └── Protocol.swift           # JSON request/response models
 ├── Tests/
-│   └── MobileFlowAdapterTests/
+│   └── NEXMAAdapterTests/
 │       └── AdapterTest.swift        # XCTest entry point that starts the adapter server
 ```
 
@@ -48,10 +48,10 @@ adapters/ios/
 
 **Key difference from Android:** XCTest requires a host test bundle linked against the target app. The adapter is an XCTest test bundle that opens a socket instead of running assertions.
 
-### 2. Rust `mobileflow-ios` Crate
+### 2. Rust `nexma-ios` Crate
 
 ```
-crates/mobileflow-ios/
+crates/nexma-ios/
 ├── src/
 │   ├── simctl.rs        # simctl wrapper (list, boot, install, launch, screenshot)
 │   ├── xcodebuild.rs    # Build/run XCTest adapter
@@ -94,9 +94,9 @@ impl Simctl {
 
 ### 4. Element Model Mapping
 
-Map iOS accessibility properties to MobileFlow's common element model:
+Map iOS accessibility properties to NEXMA's common element model:
 
-| iOS Property | MobileFlow Property |
+| iOS Property | NEXMA Property |
 |-------------|-------------------|
 | `identifier` (accessibility identifier) | `testId` |
 | `label` (accessibility label) | `accessibilityLabel` |
@@ -159,7 +159,7 @@ The adapter is an XCTest test that:
 **Build approach:**
 - Ship a pre-built XCTest runner (`.xctestrun` file) if possible
 - Otherwise, require the user to have Xcode and build on first run
-- `mobileflow doctor` checks Xcode version and command-line tools
+- `nexma doctor` checks Xcode version and command-line tools
 
 ### Physical Device Considerations (Post-MVP)
 
@@ -171,7 +171,7 @@ Physical iOS devices require:
 
 **MVP scope:** Simulator only. Physical device support is a documented follow-up.
 
-### `mobileflow doctor` Checks (iOS)
+### `nexma doctor` Checks (iOS)
 
 - [ ] Running on macOS
 - [ ] Xcode installed (and minimum version)
@@ -188,16 +188,16 @@ For iOS testing, use a macOS machine or macOS CI runner.
 
 ## Exit Criteria
 
-- [ ] `mobileflow devices` lists iOS simulators (on macOS)
-- [ ] `mobileflow doctor` validates iOS environment (on macOS)
-- [ ] `mobileflow doctor` shows clear message on Windows/Linux
+- [ ] `nexma devices` lists iOS simulators (on macOS)
+- [ ] `nexma doctor` validates iOS environment (on macOS)
+- [ ] `nexma doctor` shows clear message on Windows/Linux
 - [ ] Swift adapter builds and runs in simulator
 - [ ] Persistent session established over local TCP socket
 - [ ] `findElement` resolves accessibility ID, text, and role locators
 - [ ] `tap`, `inputText`, `swipe`, `screenshot` all work
 - [ ] `getHierarchy` returns a parseable element tree
 - [ ] Same login journey that passed on Android now passes on iOS simulator
-- [ ] `mobileflow-ios` crate compiles on macOS, Windows, Linux
+- [ ] `nexma-ios` crate compiles on macOS, Windows, Linux
 - [ ] On Windows/Linux, iOS functions return `PlatformNotSupported`
 
 ## Task Checklist
@@ -208,15 +208,15 @@ For iOS testing, use a macOS machine or macOS CI runner.
 - [ ] Implement `ElementFinder.swift` (XCUIElement queries)
 - [ ] Implement `ActionExecutor.swift` (tap, fill, swipe, screenshot)
 - [ ] Implement `HierarchyBuilder.swift` (accessibility tree → JSON)
-- [ ] Create `mobileflow-ios` Rust crate
+- [ ] Create `nexma-ios` Rust crate
 - [ ] Implement simctl wrapper
 - [ ] Implement simulator discovery and management
 - [ ] Implement XCTest adapter launch
 - [ ] Implement TCP client to adapter
 - [ ] Implement `IosAdapter` (DeviceAdapter trait)
 - [ ] Implement platform stubs for Windows/Linux
-- [ ] Wire into `mobileflow devices` CLI command
-- [ ] Wire into `mobileflow doctor` CLI command
+- [ ] Wire into `nexma devices` CLI command
+- [ ] Wire into `nexma doctor` CLI command
 - [ ] Build sample iOS app for testing
 - [ ] Write integration test: same login journey as Android
 - [ ] Document iOS setup requirements

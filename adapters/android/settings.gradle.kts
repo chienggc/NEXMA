@@ -1,1 +1,1 @@
-rootProject.name = "mobileflow-android-adapter"
+rootProject.name = "nexma-android-adapter"

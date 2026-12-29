@@ -2,23 +2,23 @@
 import PackageDescription
 
 let package = Package(
-    name: "MobileFlowAdapter",
+    name: "NEXMAAdapter",
     platforms: [
         .macOS(.v13),
         .iOS(.v16)
     ],
     products: [
-        .library(name: "MobileFlowAdapter", targets: ["MobileFlowAdapter"]),
+        .library(name: "NEXMAAdapter", targets: ["NEXMAAdapter"]),
     ],
     targets: [
         .target(
-            name: "MobileFlowAdapter",
-            path: "Sources/MobileFlowAdapter"
+            name: "NEXMAAdapter",
+            path: "Sources/NEXMAAdapter"
         ),
         .target(
-            name: "MobileFlowRunner",
-            dependencies: ["MobileFlowAdapter"],
-            path: "Sources/MobileFlowRunner"
+            name: "NEXMARunner",
+            dependencies: ["NEXMAAdapter"],
+            path: "Sources/NEXMARunner"
         ),
     ]
 )

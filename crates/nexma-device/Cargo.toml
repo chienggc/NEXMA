@@ -1,0 +1,13 @@
+[package]
+name = "nexma-device"
+version = "0.1.0"
+edition = "2021"
+description = "Device adapter trait and device manager for NEXMA"
+
+[dependencies]
+async-trait = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+serde_json = { workspace = true }
+nexma-core = { path = "../nexma-core" }
+nexma-protocol = { path = "../nexma-protocol" }

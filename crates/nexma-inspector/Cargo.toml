@@ -1,0 +1,14 @@
+[package]
+name = "nexma-inspector"
+version = "0.1.0"
+edition = "2021"
+description = "Interactive element inspector for NEXMA"
+
+[dependencies]
+tokio = { workspace = true }
+tracing = { workspace = true }
+async-trait = { workspace = true }
+nexma-core = { path = "../nexma-core" }
+nexma-engine = { path = "../nexma-engine" }
+nexma-device = { path = "../nexma-device" }
+chrono = { workspace = true }

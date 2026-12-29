@@ -1,0 +1,17 @@
+[package]
+name = "nexma-ios"
+version = "0.1.0"
+edition = "2021"
+description = "iOS adapter for NEXMA using XCTest/XCUITest"
+
+[dependencies]
+async-trait = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+base64 = "0.22"
+nexma-core = { path = "../nexma-core" }
+nexma-device = { path = "../nexma-device" }
+nexma-protocol = { path = "../nexma-protocol" }

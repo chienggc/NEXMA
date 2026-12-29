@@ -6,7 +6,7 @@
 
 ## Objective
 
-Harden the framework for production use. Add failure diagnostics, HTML reports, parallel execution, an interactive inspector, project scaffolding, environment validation, and documentation. A new developer should be able to install MobileFlow and run their first test without manually configuring native automation infrastructure.
+Harden the framework for production use. Add failure diagnostics, HTML reports, parallel execution, an interactive inspector, project scaffolding, environment validation, and documentation. A new developer should be able to install NEXMA and run their first test without manually configuring native automation infrastructure.
 
 ## Scope
 
@@ -15,9 +15,9 @@ Harden the framework for production use. Add failure diagnostics, HTML reports, 
 - Timeout and retry configuration
 - Session recovery on adapter crash
 - Parallel device execution
-- Interactive inspector (`mobileflow inspect`)
-- Project scaffolding (`mobileflow init`)
-- `mobileflow doctor --fix`
+- Interactive inspector (`nexma inspect`)
+- Project scaffolding (`nexma init`)
+- `nexma doctor --fix`
 - Performance benchmarking
 - Documentation and example projects
 
@@ -44,7 +44,7 @@ test-results/
 ### 2. HTML Test Report
 
 ```
-crates/mobileflow-reporter/
+crates/nexma-reporter/
 ├── src/
 │   ├── report.rs          # Report data model
 │   ├── html.rs            # HTML generation (embedded template)
@@ -60,12 +60,12 @@ Report includes:
 - Device info
 - Filter and search
 
-Generated after test run: `mobileflow-report/index.html`
+Generated after test run: `nexma-report/index.html`
 
 ### 3. Timeout & Retry Configuration
 
 ```toml
-# mobileflow.config.ts timeouts
+# nexma.config.ts timeouts
 timeout: 10000           # Default action timeout
 expect.timeout: 5000     # Assertion polling timeout
 navigation.timeout: 15000  # App launch / screen transition
@@ -118,16 +118,16 @@ defineConfig({
 ### 6. Interactive Inspector
 
 ```
-mobileflow inspect [--platform android|ios] [--device <serial>]
+nexma inspect [--platform android|ios] [--device <serial>]
 ```
 
 **Architecture:**
 ```
-Terminal (mobileflow inspect)
+Terminal (nexma inspect)
     │
     │ Launches
     ▼
-Rust Inspector Backend (crates/mobileflow-inspector)
+Rust Inspector Backend (crates/nexma-inspector)
     │
     │ Serves on localhost
     ▼
@@ -145,7 +145,7 @@ Rust Engine → Native Adapter → Device
 | Screenshot | Live device screenshot (auto-refresh) |
 | Element Tree | Hierarchical UI element list |
 | Properties | Selected element: text, label, ID, role, bounds |
-| Selector | Generated MobileFlow locator code |
+| Selector | Generated NEXMA locator code |
 | Actions | Tap, fill, swipe buttons for quick testing |
 
 **Selector generation priority:**
@@ -157,7 +157,7 @@ Rust Engine → Native Adapter → Device
 ### 7. Project Scaffolding
 
 ```
-mobileflow init my-app-tests
+nexma init my-app-tests
 ```
 
 Generates:
@@ -165,7 +165,7 @@ Generates:
 my-app-tests/
 ├── package.json
 ├── tsconfig.json
-├── mobileflow.config.ts
+├── nexma.config.ts
 ├── tests/
 │   └── example.test.ts
 ├── screens/
@@ -179,7 +179,7 @@ Interactive prompts:
 - Test directory name
 - Package manager preference (pnpm / npm / yarn)
 
-### 8. `mobileflow doctor --fix`
+### 8. `nexma doctor --fix`
 
 | Check | Fix |
 |-------|-----|
@@ -199,7 +199,7 @@ Benchmark against:
 |-----------|-----|
 | Appium + UiAutomator2 | Traditional baseline |
 | Maestro | Lightweight baseline |
-| MobileFlow | Our implementation |
+| NEXMA | Our implementation |
 
 **Metrics:**
 | Scenario | Measurement |
@@ -228,7 +228,7 @@ Publish results in `docs/benchmarks.md` with methodology.
 docs/
 ├── getting-started.md        # Install, init, first test
 ├── api-reference.md          # Full SDK API
-├── configuration.md          # mobileflow.config.ts options
+├── configuration.md          # nexma.config.ts options
 ├── locators.md               # Locator strategies and best practices
 ├── screens.md                # Screen registry guide
 ├── auto-waiting.md           # How auto-wait works
@@ -264,11 +264,11 @@ examples/
 - [ ] HTML report generates after test run with pass/fail summary
 - [ ] Session recovery handles adapter crash gracefully
 - [ ] Parallel execution works across 2+ devices
-- [ ] `mobileflow inspect` launches browser-based inspector
+- [ ] `nexma inspect` launches browser-based inspector
 - [ ] Inspector shows live screenshot, element tree, and generated selectors
-- [ ] `mobileflow init` scaffolds a working test project
-- [ ] `mobileflow doctor` checks all dependencies with clear output
-- [ ] `mobileflow doctor --fix` offers actionable fixes
+- [ ] `nexma init` scaffolds a working test project
+- [ ] `nexma doctor` checks all dependencies with clear output
+- [ ] `nexma doctor --fix` offers actionable fixes
 - [ ] Performance benchmarks documented vs Appium and Maestro
 - [ ] Getting-started guide: install → first passing test in < 15 minutes
 - [ ] All example projects run successfully
@@ -307,12 +307,12 @@ examples/
 - [ ] Implement element selection → properties
 - [ ] Implement locator generation
 - [ ] Build inspector web UI
-- [ ] Wire `mobileflow inspect` CLI command
+- [ ] Wire `nexma inspect` CLI command
 
 ### Developer Experience
-- [ ] Implement `mobileflow init` scaffolding
-- [ ] Implement `mobileflow doctor` full checks
-- [ ] Implement `mobileflow doctor --fix` suggestions
+- [ ] Implement `nexma init` scaffolding
+- [ ] Implement `nexma doctor` full checks
+- [ ] Implement `nexma doctor --fix` suggestions
 - [ ] Write getting-started documentation
 - [ ] Write API reference documentation
 - [ ] Write platform setup guides (Android, iOS, Windows)

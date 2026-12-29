@@ -6,7 +6,7 @@ export function doctorCommand(): Command {
     .description("Check environment for required tooling")
     .option("--fix", "Attempt to fix detected issues")
     .action(async (options: { fix?: boolean }) => {
-      console.log("\n🔍 MobileFlow Doctor\n");
+      console.log("\n🔍 NEXMA Doctor\n");
       console.log(`  Platform: ${platform()}`);
       console.log("");
 

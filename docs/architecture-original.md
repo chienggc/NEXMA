@@ -1,4 +1,4 @@
-# MobileFlow — Original Technical Architecture & Implementation Blueprint
+# NEXMA — Original Technical Architecture & Implementation Blueprint
 
 > This is the original architecture proposal, preserved for reference. The refined, actionable plans are in the `phase-*.md` files.
 
@@ -100,6 +100,6 @@ Without requiring: Appium server, WebDriver capabilities, XPath expressions, arb
 
 | Layer | Description |
 |-------|-----------|
-| MobileFlow Core (open source) | Engine, adapters, SDK, CLI, test execution |
-| MobileFlow Studio (future) | Inspector, recorder, selector generator, dashboard |
-| MobileFlow Cloud (future commercial) | Hosted devices, parallel execution, team features |
+| NEXMA Core (open source) | Engine, adapters, SDK, CLI, test execution |
+| NEXMA Studio (future) | Inspector, recorder, selector generator, dashboard |
+| NEXMA Cloud (future commercial) | Hosted devices, parallel execution, team features |

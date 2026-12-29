@@ -1,0 +1,14 @@
+[package]
+name = "nexma-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Execution engine for NEXMA mobile automation"
+
+[dependencies]
+tokio = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+nexma-core = { path = "../nexma-core" }
+nexma-device = { path = "../nexma-device" }
+nexma-locator = { path = "../nexma-locator" }
+nexma-protocol = { path = "../nexma-protocol" }

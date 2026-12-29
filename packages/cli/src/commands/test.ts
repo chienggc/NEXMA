@@ -2,7 +2,7 @@ import { Command } from "commander";
 
 export function testCommand(): Command {
   return new Command("test")
-    .description("Run MobileFlow tests")
+    .description("Run NEXMA tests")
     .option("--platform <platform>", "Target platform (android|ios)")
     .option("--device <device>", "Target device ID")
     .option("--workers <n>", "Number of parallel workers", "1")
@@ -20,7 +20,7 @@ export function testCommand(): Command {
           grep?: string;
         },
       ) => {
-        console.log("\n🧪 MobileFlow Test Runner\n");
+        console.log("\n🧪 NEXMA Test Runner\n");
         console.log(`  Platform: ${options.platform ?? "all"}`);
         console.log(`  Device: ${options.device ?? "auto"}`);
         console.log(`  Workers: ${options.workers}`);

@@ -1,4 +1,4 @@
-# MobileFlow — Master Plan Overview
+# NEXMA — Master Plan Overview
 
 A new-generation mobile automation framework: Playwright-inspired API, Rust execution engine, native platform adapters.
 
@@ -32,7 +32,7 @@ Each phase has a detailed plan: `phase-N-*.md` in this directory.
 | Component | macOS | Windows | Linux |
 |-----------|-------|---------|-------|
 | Rust engine | Yes | Yes | Yes |
-| CLI (`mobileflow`) | Yes | Yes | Yes |
+| CLI (`nexma`) | Yes | Yes | Yes |
 | TypeScript SDK | Yes | Yes | Yes |
 | Inspector | Yes | Yes | Yes |
 | Android adapter | Yes | Yes | Yes |
@@ -85,29 +85,29 @@ Layer 5 — Observability (screenshots, logs, traces, HTML reports)
 ## Repository Structure (Target)
 
 ```
-mobileflow/
+nexma/
 ├── Cargo.toml                    # Rust workspace root
 ├── package.json                  # pnpm workspace root
 ├── pnpm-workspace.yaml
 ├── crates/
-│   ├── mobileflow-core/          # Shared types, element model, errors
-│   ├── mobileflow-engine/        # Executor, session, scheduler, waits
-│   ├── mobileflow-locator/       # Locator resolution pipeline
-│   ├── mobileflow-device/        # Device manager trait + implementations
-│   ├── mobileflow-protocol/      # JSON protocol types + (de)serialization
-│   ├── mobileflow-android/       # Android-specific Rust code (ADB, adapter launch)
-│   ├── mobileflow-ios/           # iOS-specific Rust code (simctl, adapter launch)
-│   ├── mobileflow-reporter/      # HTML report generation
-│   ├── mobileflow-inspector/     # Inspector backend
-│   └── mobileflow-cli/           # CLI binary
+│   ├── nexma-core/          # Shared types, element model, errors
+│   ├── nexma-engine/        # Executor, session, scheduler, waits
+│   ├── nexma-locator/       # Locator resolution pipeline
+│   ├── nexma-device/        # Device manager trait + implementations
+│   ├── nexma-protocol/      # JSON protocol types + (de)serialization
+│   ├── nexma-android/       # Android-specific Rust code (ADB, adapter launch)
+│   ├── nexma-ios/           # iOS-specific Rust code (simctl, adapter launch)
+│   ├── nexma-reporter/      # HTML report generation
+│   ├── nexma-inspector/     # Inspector backend
+│   └── nexma-cli/           # CLI binary
 ├── adapters/
 │   ├── android/                  # Kotlin UIAutomator adapter (Gradle)
 │   └── ios/                      # Swift XCTest adapter (Swift Package)
 ├── packages/
-│   ├── core/                     # @mobileflow/core
-│   ├── test/                     # @mobileflow/test (Vitest integration)
-│   ├── config/                   # @mobileflow/config
-│   └── inspector/                # @mobileflow/inspector (web UI)
+│   ├── core/                     # @nexma/core
+│   ├── test/                     # @nexma/test (Vitest integration)
+│   ├── config/                   # @nexma/config
+│   └── inspector/                # @nexma/inspector (web UI)
 ├── examples/
 ├── tests/
 ├── docs/

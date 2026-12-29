@@ -1,9 +1,9 @@
 {
-  "name": "@mobileflow/cli",
+  "name": "@nexma/cli",
   "version": "0.1.0",
   "type": "module",
   "bin": {
-    "mobileflow": "./dist/index.js"
+    "nexma": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,8 +13,8 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@mobileflow/core": "workspace:*",
-    "@mobileflow/config": "workspace:*",
+    "@nexma/core": "workspace:*",
+    "@nexma/config": "workspace:*",
     "commander": "^13.0.0"
   },
   "devDependencies": {

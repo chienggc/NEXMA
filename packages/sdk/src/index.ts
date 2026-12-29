@@ -2,6 +2,8 @@ export { Device } from "./device.js";
 export { Locator } from "./locator.js";
 export type { LocatorDescriptor } from "./locator.js";
 export { Screen } from "./screen.js";
+export { EngineConnection } from "./connection.js";
+export type { ConnectionOptions } from "./connection.js";
 export { defineConfig } from "./config.js";
 
 export type {
@@ -14,10 +16,10 @@ export type {
   DeviceInfo,
   ElementInfo,
   ElementRef,
-  CommandRequest,
-  CommandResponse,
+  ProtocolRequest,
+  ProtocolResponse,
   TimeoutConfig,
   ExecutionConfig,
   DevicePlatformConfig,
-  MobileFlowConfig,
+  NEXMAConfig,
 } from "./types.js";

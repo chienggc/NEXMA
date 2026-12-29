@@ -1,0 +1,9 @@
+[package]
+name = "nexma-locator"
+version = "0.1.0"
+edition = "2021"
+description = "Locator resolution engine for NEXMA"
+
+[dependencies]
+tracing = { workspace = true }
+nexma-core = { path = "../nexma-core" }

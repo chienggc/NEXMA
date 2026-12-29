@@ -10,9 +10,9 @@ Build the developer-facing TypeScript SDK that communicates with the Rust engine
 
 ## Scope
 
-- `@mobileflow/core` — device abstraction, locator API, element handles
-- `@mobileflow/test` — Vitest integration, fixtures, assertions, test lifecycle
-- `@mobileflow/config` — `defineConfig()`, `mobileflow.config.ts` schema
+- `@nexma/core` — device abstraction, locator API, element handles
+- `@nexma/test` — Vitest integration, fixtures, assertions, test lifecycle
+- `@nexma/config` — `defineConfig()`, `nexma.config.ts` schema
 - Screen registry (`defineScreen`)
 - Lazy locators (resolve on action, not on declaration)
 - Automatic waiting (visible + enabled + stable before interaction)
@@ -21,7 +21,7 @@ Build the developer-facing TypeScript SDK that communicates with the Rust engine
 
 ## Deliverables
 
-### 1. `@mobileflow/core`
+### 1. `@nexma/core`
 
 ```
 packages/core/
@@ -31,7 +31,7 @@ packages/core/
 │   ├── locator.ts         # Locator builders (getByTestId, getByRole, etc.)
 │   ├── screen.ts          # Screen registry (defineScreen)
 │   ├── types.ts           # Shared types (DeviceInfo, ElementInfo, Bounds, etc.)
-│   ├── errors.ts          # MobileFlowError hierarchy
+│   ├── errors.ts          # NEXMAError hierarchy
 │   ├── transport.ts       # IPC to Rust engine (stdin/stdout JSON-RPC or local socket)
 │   ├── waiter.ts          # Auto-wait logic (poll until condition met)
 │   └── index.ts           # Public API exports
@@ -120,7 +120,7 @@ const Login = device.defineScreen("Login", {
 });
 ```
 
-### 3. `@mobileflow/test`
+### 3. `@nexma/test`
 
 ```
 packages/test/
@@ -135,7 +135,7 @@ packages/test/
 
 **Test API:**
 ```typescript
-import { test, expect } from "@mobileflow/test";
+import { test, expect } from "@nexma/test";
 
 test("Login successfully", async ({ device }) => {
   await device.launch();
@@ -146,9 +146,9 @@ test("Login successfully", async ({ device }) => {
 });
 ```
 
-**Fixtures provided by `@mobileflow/test`:**
+**Fixtures provided by `@nexma/test`:**
 - `device` — connected device with app launched
-- `config` — resolved MobileFlow configuration
+- `config` — resolved NEXMA configuration
 
 **Custom assertion matchers:**
 ```typescript
@@ -164,10 +164,10 @@ await expect(locator).not.toBeVisible();
 
 Assertions poll with configurable timeout (default 5000ms).
 
-### 4. `@mobileflow/config`
+### 4. `@nexma/config`
 
 ```typescript
-import { defineConfig } from "@mobileflow/config";
+import { defineConfig } from "@nexma/config";
 
 export default defineConfig({
   project: "My App Tests",
@@ -225,7 +225,7 @@ defineConfig({ timeout: 15000 });
 ```
 TypeScript SDK
     │
-    │ spawn("mobileflow", ["engine", "--stdio"])
+    │ spawn("nexma", ["engine", "--stdio"])
     │ stdin: JSON command lines
     │ stdout: JSON response lines
     ▼
@@ -246,7 +246,7 @@ Native Adapter
 
 ### Vitest Integration
 
-The `@mobileflow/test` package configures Vitest:
+The `@nexma/test` package configures Vitest:
 - Register custom matchers via `expect.extend()`
 - Provide `device` fixture via `test.extend()`
 - Auto-capture screenshots on test failure
@@ -272,9 +272,9 @@ Error: locator.tap: element not found
 
 ## Exit Criteria
 
-- [ ] `@mobileflow/core` exports Device, Locator, Screen APIs
-- [ ] `@mobileflow/test` integrates with Vitest
-- [ ] `@mobileflow/config` supports `defineConfig()`
+- [ ] `@nexma/core` exports Device, Locator, Screen APIs
+- [ ] `@nexma/test` integrates with Vitest
+- [ ] `@nexma/config` supports `defineConfig()`
 - [ ] `device.getByTestId()`, `getByRole()`, `getByText()` return lazy locators
 - [ ] `locator.tap()`, `locator.fill()` execute via Rust engine
 - [ ] `expect(locator).toBeVisible()` polls with timeout
@@ -286,14 +286,14 @@ Error: locator.tap: element not found
 
 ## Task Checklist
 
-- [ ] Implement `@mobileflow/core` Device class
+- [ ] Implement `@nexma/core` Device class
 - [ ] Implement Locator class (lazy, chainable)
 - [ ] Implement Screen registry
 - [ ] Implement transport layer (stdin/stdout to Rust)
 - [ ] Implement auto-wait logic
-- [ ] Implement `@mobileflow/test` Vitest fixtures
+- [ ] Implement `@nexma/test` Vitest fixtures
 - [ ] Implement custom assertion matchers
-- [ ] Implement `@mobileflow/config` defineConfig
+- [ ] Implement `@nexma/config` defineConfig
 - [ ] Implement screenshot-on-failure reporter
 - [ ] Implement actionable error messages
 - [ ] Add Rust engine `--stdio` mode for SDK communication
