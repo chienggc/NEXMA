@@ -9,10 +9,16 @@
     "clean": "pnpm -r run clean"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "typescript": "^5.7.0"
   },
   "engines": {
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }

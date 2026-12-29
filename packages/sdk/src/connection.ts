@@ -57,7 +57,7 @@ export class EngineConnection {
       if (this.stderrChunks.length > 100) this.stderrChunks.shift();
     });
 
-    child.on("exit", (code, signal) => {
+    child.on("exit", (code: number | null, signal: string | null) => {
       this.started = false;
       const reason = signal ? `signal ${signal}` : `exit code ${code}`;
       for (const [id, req] of this.pending) {
@@ -137,7 +137,7 @@ export class EngineConnection {
       this.pending.set(requestId, { resolve, reject, timer });
 
       const line = JSON.stringify(request) + "\n";
-      this.process!.stdin!.write(line, (err) => {
+      this.process!.stdin!.write(line, (err: Error | null | undefined) => {
         if (err) {
           clearTimeout(timer);
           this.pending.delete(requestId);
