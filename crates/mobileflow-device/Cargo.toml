@@ -1,0 +1,12 @@
+[package]
+name = "mobileflow-device"
+version = "0.1.0"
+edition = "2021"
+description = "Device adapter trait and device manager for MobileFlow"
+
+[dependencies]
+async-trait = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+mobileflow-core = { path = "../mobileflow-core" }
+mobileflow-protocol = { path = "../mobileflow-protocol" }

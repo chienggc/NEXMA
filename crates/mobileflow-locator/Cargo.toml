@@ -1,0 +1,9 @@
+[package]
+name = "mobileflow-locator"
+version = "0.1.0"
+edition = "2021"
+description = "Locator resolution engine for MobileFlow"
+
+[dependencies]
+tracing = { workspace = true }
+mobileflow-core = { path = "../mobileflow-core" }

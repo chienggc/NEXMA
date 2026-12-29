@@ -1,0 +1,10 @@
+[package]
+name = "mobileflow-protocol"
+version = "0.1.0"
+edition = "2021"
+description = "JSON protocol types for MobileFlow adapter communication"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+mobileflow-core = { path = "../mobileflow-core" }

@@ -1,0 +1,114 @@
+export enum Platform {
+  Android = "android",
+  iOS = "ios",
+}
+
+export enum LocatorStrategy {
+  TestId = "testId",
+  AccessibilityId = "accessibilityId",
+  Role = "role",
+  Text = "text",
+  Label = "label",
+  Placeholder = "placeholder",
+  NativeSelector = "nativeSelector",
+  XPath = "xpath",
+}
+
+export enum GestureDirection {
+  Up = "up",
+  Down = "down",
+  Left = "left",
+  Right = "right",
+}
+
+export interface LocatorOptions {
+  name?: string;
+  exact?: boolean;
+}
+
+export interface ScreenElementDef {
+  testId?: string;
+  role?: string;
+  name?: string;
+  text?: string;
+  label?: string;
+  placeholder?: string;
+  android?: Omit<ScreenElementDef, "android" | "ios">;
+  ios?: Omit<ScreenElementDef, "android" | "ios">;
+}
+
+export interface ScreenDef {
+  [elementName: string]: ScreenElementDef;
+}
+
+export interface DeviceInfo {
+  id: string;
+  name: string;
+  platform: Platform;
+  osVersion: string;
+  isEmulator: boolean;
+}
+
+export interface ElementRef {
+  elementId: string;
+  sessionId: string;
+}
+
+export interface ElementInfo {
+  elementId: string;
+  text: string;
+  label: string;
+  role: string;
+  testId: string;
+  visible: boolean;
+  enabled: boolean;
+  bounds: { x: number; y: number; width: number; height: number };
+}
+
+export interface CommandRequest {
+  protocolVersion: string;
+  sessionId: string;
+  requestId: string;
+  command: string;
+  payload: Record<string, unknown>;
+}
+
+export interface CommandResponse {
+  protocolVersion: string;
+  requestId: string;
+  success: boolean;
+  data?: Record<string, unknown>;
+  error?: { code: string; message: string };
+}
+
+export interface TimeoutConfig {
+  default: number;
+  action: number;
+  navigation: number;
+  assertion: number;
+}
+
+export interface ExecutionConfig {
+  workers: number;
+  retries: number;
+  screenshot: "on-failure" | "always" | "off";
+  video: "on-failure" | "always" | "off";
+}
+
+export interface DevicePlatformConfig {
+  appId?: string;
+  bundleId?: string;
+  device?: string;
+}
+
+export interface MobileFlowConfig {
+  project?: string;
+  platforms: Platform[];
+  timeout?: number;
+  expect?: { timeout?: number };
+  execution?: Partial<ExecutionConfig>;
+  devices?: {
+    android?: DevicePlatformConfig;
+    ios?: DevicePlatformConfig;
+  };
+}

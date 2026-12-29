@@ -1,0 +1,22 @@
+[package]
+name = "mobileflow-cli"
+version = "0.1.0"
+edition = "2021"
+description = "CLI for MobileFlow mobile automation framework"
+
+[[bin]]
+name = "mobileflow"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+mobileflow-core = { path = "../mobileflow-core" }
+mobileflow-engine = { path = "../mobileflow-engine" }
+mobileflow-device = { path = "../mobileflow-device" }
+mobileflow-android = { path = "../mobileflow-android" }
+mobileflow-ios = { path = "../mobileflow-ios" }
+mobileflow-reporter = { path = "../mobileflow-reporter" }
+mobileflow-inspector = { path = "../mobileflow-inspector" }
