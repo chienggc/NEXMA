@@ -7,7 +7,5 @@ description = "Device adapter trait and device manager for NEXMA"
 [dependencies]
 async-trait = { workspace = true }
 tokio = { workspace = true }
-tracing = { workspace = true }
 serde_json = { workspace = true }
 nexma-core = { path = "../nexma-core" }
-nexma-protocol = { path = "../nexma-protocol" }

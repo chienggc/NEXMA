@@ -9,6 +9,5 @@ tokio = { workspace = true }
 tracing = { workspace = true }
 async-trait = { workspace = true }
 nexma-core = { path = "../nexma-core" }
-nexma-engine = { path = "../nexma-engine" }
 nexma-device = { path = "../nexma-device" }
 chrono = { workspace = true }

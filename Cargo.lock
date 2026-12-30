@@ -79,6 +79,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
+name = "base64"
+version = "0.22.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+
+[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -313,13 +319,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "mobileflow-android"
+name = "nexma-android"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "mobileflow-core",
- "mobileflow-device",
- "mobileflow-protocol",
+ "base64",
+ "chrono",
+ "nexma-core",
+ "nexma-device",
+ "nexma-protocol",
  "serde",
  "serde_json",
  "tokio",
@@ -327,75 +335,79 @@ dependencies = [
 ]
 
 [[package]]
-name = "mobileflow-cli"
+name = "nexma-cli"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "clap",
- "mobileflow-android",
- "mobileflow-core",
- "mobileflow-device",
- "mobileflow-engine",
- "mobileflow-inspector",
- "mobileflow-ios",
- "mobileflow-reporter",
+ "nexma-android",
+ "nexma-core",
+ "nexma-device",
+ "nexma-engine",
+ "nexma-ios",
+ "nexma-protocol",
+ "serde",
+ "serde_json",
  "tokio",
  "tracing",
  "tracing-subscriber",
 ]
 
 [[package]]
-name = "mobileflow-core"
+name = "nexma-core"
 version = "0.1.0"
 dependencies = [
  "chrono",
  "serde",
- "serde_json",
  "thiserror",
  "uuid",
 ]
 
 [[package]]
-name = "mobileflow-device"
+name = "nexma-device"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "mobileflow-core",
- "mobileflow-protocol",
+ "nexma-core",
+ "serde_json",
  "tokio",
  "tracing",
 ]
 
 [[package]]
-name = "mobileflow-engine"
+name = "nexma-engine"
 version = "0.1.0"
 dependencies = [
- "mobileflow-core",
- "mobileflow-device",
- "mobileflow-locator",
- "mobileflow-protocol",
+ "nexma-core",
+ "nexma-device",
+ "nexma-locator",
  "tokio",
  "tracing",
  "uuid",
 ]
 
 [[package]]
-name = "mobileflow-inspector"
-version = "0.1.0"
-dependencies = [
- "mobileflow-core",
- "mobileflow-engine",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "mobileflow-ios"
+name = "nexma-inspector"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "mobileflow-core",
- "mobileflow-device",
- "mobileflow-protocol",
+ "chrono",
+ "nexma-core",
+ "nexma-device",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "nexma-ios"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64",
+ "chrono",
+ "nexma-core",
+ "nexma-device",
+ "nexma-protocol",
  "serde",
  "serde_json",
  "tokio",
@@ -403,28 +415,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "mobileflow-locator"
+name = "nexma-locator"
 version = "0.1.0"
 dependencies = [
- "mobileflow-core",
- "tracing",
+ "nexma-core",
 ]
 
 [[package]]
-name = "mobileflow-protocol"
+name = "nexma-protocol"
 version = "0.1.0"
 dependencies = [
- "mobileflow-core",
+ "nexma-core",
  "serde",
  "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "uuid",
 ]
 
 [[package]]
-name = "mobileflow-reporter"
+name = "nexma-reporter"
 version = "0.1.0"
 dependencies = [
  "chrono",
- "mobileflow-core",
  "serde",
  "serde_json",
 ]

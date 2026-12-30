@@ -8,4 +8,3 @@ description = "Test report generation for NEXMA"
 serde = { workspace = true }
 serde_json = { workspace = true }
 chrono = { workspace = true }
-nexma-core = { path = "../nexma-core" }

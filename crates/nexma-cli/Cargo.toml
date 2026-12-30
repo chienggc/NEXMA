@@ -21,6 +21,4 @@ nexma-device = { path = "../nexma-device" }
 nexma-protocol = { path = "../nexma-protocol" }
 nexma-android = { path = "../nexma-android" }
 nexma-ios = { path = "../nexma-ios" }
-nexma-reporter = { path = "../nexma-reporter" }
-nexma-inspector = { path = "../nexma-inspector" }
 base64 = "0.22"

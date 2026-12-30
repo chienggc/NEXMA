@@ -6,7 +6,6 @@ description = "Core types for NEXMA mobile automation framework"
 
 [dependencies]
 serde = { workspace = true }
-serde_json = { workspace = true }
 thiserror = { workspace = true }
 uuid = { workspace = true }
 chrono = { workspace = true }

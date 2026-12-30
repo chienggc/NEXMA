@@ -5,5 +5,4 @@ edition = "2021"
 description = "Locator resolution engine for NEXMA"
 
 [dependencies]
-tracing = { workspace = true }
 nexma-core = { path = "../nexma-core" }

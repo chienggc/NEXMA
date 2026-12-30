@@ -11,4 +11,3 @@ uuid = { workspace = true }
 nexma-core = { path = "../nexma-core" }
 nexma-device = { path = "../nexma-device" }
 nexma-locator = { path = "../nexma-locator" }
-nexma-protocol = { path = "../nexma-protocol" }
