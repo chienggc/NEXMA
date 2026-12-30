@@ -11,7 +11,9 @@ tracing = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 chrono = { workspace = true }
-base64 = "0.22"
 nexma-core = { path = "../nexma-core" }
 nexma-device = { path = "../nexma-device" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+base64 = "0.22"
 nexma-protocol = { path = "../nexma-protocol" }

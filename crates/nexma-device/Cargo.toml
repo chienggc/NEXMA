@@ -7,5 +7,8 @@ description = "Device adapter trait and device manager for NEXMA"
 [dependencies]
 async-trait = { workspace = true }
 tokio = { workspace = true }
-serde_json = { workspace = true }
+chrono = { workspace = true }
 nexma-core = { path = "../nexma-core" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+serde_json = { workspace = true }

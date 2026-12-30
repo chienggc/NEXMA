@@ -1,10 +1,11 @@
 use async_trait::async_trait;
 use nexma_core::{
-    DeviceInfo, ElementRef, Gesture, LocatorStrategy, NEXMAError, Platform, Rect, UiElement,
-    UiSnapshot,
+    DeviceInfo, ElementRef, Gesture, LocatorStrategy, NEXMAError, Platform, UiSnapshot,
 };
 use nexma_device::DeviceAdapter;
 
+#[cfg(target_os = "macos")]
+use nexma_core::{Rect, UiElement};
 #[cfg(target_os = "macos")]
 use nexma_protocol::AdapterConnection;
 #[cfg(target_os = "macos")]
@@ -14,6 +15,7 @@ use tokio::process::Command as TokioCommand;
 
 const DEFAULT_ADAPTER_PORT: u16 = 6791;
 
+#[allow(dead_code)]
 pub struct IosAdapter {
     device_id: String,
     adapter_port: u16,
@@ -327,6 +329,7 @@ impl DeviceAdapter for IosAdapter {
     }
 }
 
+#[cfg(target_os = "macos")]
 fn parse_element_ref(val: &serde_json::Value) -> Option<ElementRef> {
     Some(ElementRef {
         element_id: val.get("elementId")?.as_str()?.to_string(),
@@ -340,6 +343,7 @@ fn parse_element_ref(val: &serde_json::Value) -> Option<ElementRef> {
     })
 }
 
+#[cfg(target_os = "macos")]
 fn parse_bounds(val: &serde_json::Value) -> Option<Rect> {
     Some(Rect {
         x: val.get("x")?.as_i64()? as i32,

@@ -6,7 +6,6 @@ description = "Interactive element inspector for NEXMA"
 
 [dependencies]
 tokio = { workspace = true }
-tracing = { workspace = true }
 async-trait = { workspace = true }
 nexma-core = { path = "../nexma-core" }
 nexma-device = { path = "../nexma-device" }

@@ -20,5 +20,7 @@ nexma-engine = { path = "../nexma-engine" }
 nexma-device = { path = "../nexma-device" }
 nexma-protocol = { path = "../nexma-protocol" }
 nexma-android = { path = "../nexma-android" }
-nexma-ios = { path = "../nexma-ios" }
 base64 = "0.22"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nexma-ios = { path = "../nexma-ios" }

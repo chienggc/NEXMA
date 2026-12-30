@@ -56,7 +56,7 @@ export const test = vitest.extend<DeviceFixture>({
         app: deviceConfig?.appId ?? deviceConfig?.bundleId,
         timeout: config.timeout,
       });
-      const sessionId = await sharedConnection.start();
+      await sharedConnection.start();
       registerMatchers(config.expect?.timeout ?? 5_000);
     }
 

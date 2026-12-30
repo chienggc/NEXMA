@@ -368,6 +368,7 @@ name = "nexma-device"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "chrono",
  "nexma-core",
  "serde_json",
  "tokio",
@@ -381,7 +382,6 @@ dependencies = [
  "nexma-device",
  "nexma-locator",
  "tokio",
- "tracing",
  "uuid",
 ]
 
@@ -394,7 +394,6 @@ dependencies = [
  "nexma-core",
  "nexma-device",
  "tokio",
- "tracing",
 ]
 
 [[package]]

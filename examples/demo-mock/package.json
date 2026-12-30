@@ -1,0 +1,13 @@
+{
+  "name": "nexma-demo-mock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "tsx run-demo.ts"
+  },
+  "dependencies": {
+    "@nexma/core": "workspace:*",
+    "tsx": "^4.0.0"
+  }
+}

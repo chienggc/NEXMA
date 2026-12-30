@@ -1,3 +1,5 @@
+pub mod mock;
+
 use async_trait::async_trait;
 use nexma_core::{
     DeviceInfo, ElementRef, Gesture, LocatorStrategy, NEXMAError, Platform, UiSnapshot,

@@ -1,6 +1,7 @@
 export enum Platform {
   Android = "android",
   iOS = "ios",
+  Mock = "mock",
 }
 
 export enum LocatorStrategy {

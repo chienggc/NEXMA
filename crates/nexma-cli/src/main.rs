@@ -59,7 +59,7 @@ enum Commands {
 
     /// Start the engine in IPC mode (stdin/stdout JSON)
     Serve {
-        /// Target platform (android, ios)
+        /// Target platform (android, ios, mock)
         #[arg(short, long)]
         platform: Option<String>,
 
@@ -70,7 +70,14 @@ enum Commands {
         /// App ID to automate
         #[arg(short, long)]
         app: Option<String>,
+
+        /// Use mock adapter (simulates a device without real hardware)
+        #[arg(long)]
+        mock: bool,
     },
+
+    /// Run a demo with the mock adapter to verify NEXMA works
+    Demo,
 }
 
 #[tokio::main]
@@ -82,14 +89,24 @@ async fn main() {
             platform,
             device,
             app,
+            mock,
         } => {
-            // Serve sends IPC over stdout — log to stderr only
             tracing_subscriber::fmt().with_writer(std::io::stderr).init();
 
-            if let Err(e) = serve::run_serve(platform, device, app).await {
+            let effective_platform = if mock {
+                Some("mock".to_string())
+            } else {
+                platform
+            };
+
+            if let Err(e) = serve::run_serve(effective_platform, device, app).await {
                 tracing::error!("Serve failed: {}", e);
                 std::process::exit(1);
             }
+        }
+
+        Commands::Demo => {
+            run_demo().await;
         }
 
         Commands::Init { name } => {
@@ -297,6 +314,198 @@ fn list_ios_simulators() {
             }
         }
         _ => println!("  simctl not available"),
+    }
+}
+
+async fn run_demo() {
+    use nexma_core::LocatorStrategy;
+    use nexma_device::mock::MockAdapter;
+    use nexma_engine::{Engine, EngineConfig};
+
+    println!("\x1b[1;36m");
+    println!("  ╔══════════════════════════════════════╗");
+    println!("  ║        NEXMA Demo Mode               ║");
+    println!("  ║  Mock device — no real phone needed   ║");
+    println!("  ╚══════════════════════════════════════╝");
+    println!("\x1b[0m");
+
+    let adapter = MockAdapter::new(nexma_core::Platform::Android).with_login_screen();
+    let engine = Engine::new(EngineConfig::default());
+    let mut session = engine.create_session(Box::new(adapter));
+
+    // Connect
+    print!("  [1/8] Connecting to mock device...");
+    match session.connect().await {
+        Ok(info) => {
+            println!(" \x1b[32m✓\x1b[0m");
+            println!("        Device: {} ({})", info.name, info.id);
+            println!(
+                "        Platform: {:?} {}",
+                info.platform, info.os_version
+            );
+            println!("        Screen: {}x{}", info.screen_width, info.screen_height);
+        }
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Launch app
+    print!("  [2/8] Launching app com.example.demo...");
+    match session.launch_app("com.example.demo").await {
+        Ok(()) => println!(" \x1b[32m✓\x1b[0m"),
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Find welcome text
+    print!("  [3/8] Finding 'Welcome' text...");
+    match session
+        .find_element(&LocatorStrategy::Text("Welcome".to_string()))
+        .await
+    {
+        Ok(el) => {
+            println!(" \x1b[32m✓\x1b[0m");
+            println!(
+                "        Found: text=\"{}\" bounds={:?}",
+                el.text.as_deref().unwrap_or(""),
+                el.bounds
+            );
+        }
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Find username field by test ID
+    print!("  [4/8] Locating username field (testId: username-input)...");
+    let username = session
+        .find_element(&LocatorStrategy::TestId("username-input".to_string()))
+        .await;
+    match &username {
+        Ok(el) => {
+            println!(" \x1b[32m✓\x1b[0m");
+            println!(
+                "        Found: label=\"{}\" role=\"{}\"",
+                el.label.as_deref().unwrap_or(""),
+                el.role.as_deref().unwrap_or("")
+            );
+        }
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Fill username
+    print!("  [5/8] Typing 'testuser' into username...");
+    match session
+        .fill(&LocatorStrategy::TestId("username-input".to_string()), "testuser")
+        .await
+    {
+        Ok(()) => println!(" \x1b[32m✓\x1b[0m"),
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Fill password
+    print!("  [6/8] Typing '••••••••' into password...");
+    match session
+        .fill(
+            &LocatorStrategy::TestId("password-input".to_string()),
+            "secret123",
+        )
+        .await
+    {
+        Ok(()) => println!(" \x1b[32m✓\x1b[0m"),
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Tap login button
+    print!("  [7/8] Tapping 'Sign In' button...");
+    match session
+        .tap(&LocatorStrategy::TestId("login-btn".to_string()))
+        .await
+    {
+        Ok(()) => println!(" \x1b[32m✓\x1b[0m"),
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Take screenshot
+    print!("  [8/8] Taking screenshot...");
+    match session.screenshot().await {
+        Ok(data) => {
+            println!(" \x1b[32m✓\x1b[0m ({} bytes)", data.len());
+        }
+        Err(e) => {
+            println!(" \x1b[31m✗\x1b[0m {}", e);
+            return;
+        }
+    }
+
+    // Get hierarchy
+    println!();
+    println!("  \x1b[1mUI Hierarchy:\x1b[0m");
+    match session.get_hierarchy().await {
+        Ok(snapshot) => {
+            print_element(&snapshot.root, 2);
+        }
+        Err(e) => println!("    Error: {}", e),
+    }
+
+    // Disconnect
+    let _ = session.disconnect().await;
+
+    println!();
+    println!("  \x1b[1;32m✓ Demo complete!\x1b[0m All 8 steps passed.");
+    println!();
+    println!("  This demo used a mock adapter. With a real device:");
+    println!("    nexma serve --platform android   (needs ADB + emulator)");
+    println!("    nexma serve --platform ios        (needs Xcode + macOS)");
+    println!();
+}
+
+fn print_element(el: &nexma_core::UiElement, indent: usize) {
+    let pad = " ".repeat(indent);
+    let role = el.role.as_deref().unwrap_or("?");
+    let name = el
+        .text
+        .as_deref()
+        .or(el.label.as_deref())
+        .unwrap_or("");
+    let test_id = el
+        .test_id
+        .as_ref()
+        .map(|t| format!(" [testId={}]", t))
+        .unwrap_or_default();
+    let bounds = el
+        .bounds
+        .map(|b| format!(" ({}x{} @ {},{})", b.width, b.height, b.x, b.y))
+        .unwrap_or_default();
+
+    if !name.is_empty() {
+        println!(
+            "{}├─ \x1b[33m{}\x1b[0m \"{}\"{}{}",
+            pad, role, name, test_id, bounds
+        );
+    } else {
+        println!("{}├─ \x1b[33m{}\x1b[0m{}{}", pad, role, test_id, bounds);
+    }
+
+    for child in &el.children {
+        print_element(child, indent + 3);
     }
 }
 

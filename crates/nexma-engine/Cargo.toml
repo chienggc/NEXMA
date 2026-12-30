@@ -6,7 +6,6 @@ description = "Execution engine for NEXMA mobile automation"
 
 [dependencies]
 tokio = { workspace = true }
-tracing = { workspace = true }
 uuid = { workspace = true }
 nexma-core = { path = "../nexma-core" }
 nexma-device = { path = "../nexma-device" }

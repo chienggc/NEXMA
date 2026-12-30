@@ -94,7 +94,7 @@ impl Session {
         let timeout = self.config.default_timeout;
         let poll = self.config.poll_interval;
         let start = Instant::now();
-        let mut last_error = None;
+        let mut last_error;
 
         loop {
             let snapshot = self.adapter.get_hierarchy().await?;

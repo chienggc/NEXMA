@@ -33,6 +33,12 @@ fn create_adapter(
                 ))
             }
         }
+        "mock" => {
+            let plat = nexma_core::Platform::Android;
+            Ok(Box::new(
+                nexma_device::mock::MockAdapter::new(plat).with_login_screen(),
+            ))
+        }
         other => Err(NEXMAError::PlatformNotSupported(format!(
             "Unknown platform: {}",
             other
